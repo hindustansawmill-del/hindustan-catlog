@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowDown,
   CheckCircle2,
   Lock,
   MapPin,
@@ -12,7 +11,6 @@ import {
   RotateCcw,
   Search,
   ShoppingBag,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import type {
@@ -289,82 +287,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
       </header>
 
       <main className="flex-1">
-        {/* 3. Hero Section */}
-        <section className="relative overflow-hidden border-b border-[#C1BCAC] bg-[#EAECE7]">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12">
-            {/* Left Editorial Copy */}
-            <div className="flex flex-col justify-center px-4 py-10 sm:px-6 sm:py-14 lg:col-span-7 lg:py-20">
-              <div className="inline-flex items-center gap-3">
-                <LogoMark
-                  src={settings.logo_url}
-                  className="h-8 w-8 rounded-sm object-contain"
-                />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#494331]">
-                  {settings.hero_eyebrow}
-                </span>
-              </div>
-
-              <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#171717] sm:text-5xl lg:text-6xl">
-                {settings.hero_headline}
-              </h1>
-
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#494331]">
-                {settings.hero_subheadline}
-              </p>
-
-              {/* CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#limited-arrivals"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#171717] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#EAECE7] hover:bg-[#494331] transition-colors"
-                >
-                  <Sparkles className="h-4 w-4 text-[#E09F5A]" />
-                  <span>{settings.hero_primary_cta}</span>
-                </a>
-                <a
-                  href="#all-woods"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#494331] bg-transparent px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#222222] hover:bg-[#DCE0D9] transition-colors"
-                >
-                  <span>{settings.hero_secondary_cta}</span>
-                  <ArrowDown className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              {/* Trust Strip */}
-              <div className="mt-9 grid grid-cols-2 gap-2.5 border-t border-[#C1BCAC] pt-6 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
-                {(settings.trust_pillars || []).map((pillar) => (
-                  <div
-                    key={pillar}
-                    className="flex items-center gap-1.5 text-xs font-medium text-[#494331]"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#B87333]" />
-                    <span>{pillar}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Architectural Showcase Image */}
-            <div className="relative min-h-[260px] sm:min-h-[340px] lg:col-span-5 lg:min-h-full bg-[#171717]">
-              <img
-                src={settings.hero_image_url}
-                alt="Seasoned Timber Yard — Hindustan Saw Mills"
-                className="h-full w-full object-cover opacity-90"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#EAECE7]/25 lg:to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 rounded-sm border border-[#C1BCAC]/30 bg-[#171717]/85 p-3.5 text-[#EAECE7] backdrop-blur-sm">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E09F5A]">
-                  Mysuru Timber Yard &amp; Band-Saw Mill
-                </div>
-                <div className="mt-1 text-xs text-[#C1BCAC]">
-                  {settings.heritage_tagline}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Limited Arrivals Section (Immediately Below Hero — Obsidian Contrast Band) */}
+        {/* 3. Limited Arrivals Section (Directly at top — Obsidian Contrast Band) */}
         {limitedSection?.is_visible !== false && limitedProducts.length > 0 && (
           <section
             id="limited-arrivals"
