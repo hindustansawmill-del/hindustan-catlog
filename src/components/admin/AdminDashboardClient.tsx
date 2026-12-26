@@ -1444,14 +1444,20 @@ export function AdminDashboardClient({
         </div>
       )}
 
-      <ProductEditorModal
-        product={editingProduct}
-        categories={categories}
-        speciesList={speciesList}
-        isDemoMode={isDemoMode}
-        onClose={() => setEditingProduct(null)}
-        onSave={handleSaveProduct}
-      />
+      {editingProduct && (
+        <ProductEditorModal
+          key={
+            editingProduct.id ||
+            (editingProduct.slug ? `dup-${editingProduct.slug}` : "new-product")
+          }
+          product={editingProduct}
+          categories={categories}
+          speciesList={speciesList}
+          isDemoMode={isDemoMode}
+          onClose={() => setEditingProduct(null)}
+          onSave={handleSaveProduct}
+        />
+      )}
     </div>
   );
 }

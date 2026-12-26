@@ -60,7 +60,10 @@ export function ProductEditorModal({
     product?.category_id || categories[0]?.id || ""
   );
   const [speciesId, setSpeciesId] = useState(
-    product?.species_id || speciesList[0]?.id || ""
+    product?.species_id ||
+      speciesList.find((s) => s.name === product?.species_name)?.id ||
+      speciesList[0]?.id ||
+      ""
   );
   const [origin, setOrigin] = useState<OriginType>(product?.origin || "Local");
   const [grade, setGrade] = useState(product?.grade || "Grade A");
