@@ -187,15 +187,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#DCE0D9] text-[#222222]">
-      {/* 1. Optional Announcement Bar */}
-      {settings.announcement_enabled && settings.announcement_text && (
-        <div className="bg-[#171717] border-b border-[#2E2D28] px-4 py-2 text-center text-[11px] sm:text-xs font-medium tracking-wide text-[#EAECE7]">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#E09F5A] mr-2 align-middle" />
-          <span>{settings.announcement_text}</span>
-        </div>
-      )}
-
-      {/* 2. Sticky Top Navigation Bar */}
+      {/* 1. Sticky Top Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-[#C1BCAC] bg-[#EAECE7]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Logo + HINDUSTAN */}

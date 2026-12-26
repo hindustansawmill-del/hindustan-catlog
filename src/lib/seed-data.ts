@@ -19,7 +19,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   google_maps_url:
     "https://maps.google.com/?q=Hindustan+Saw+Mills+Visveshwara+Nagar+Mysuru",
   logo_url: "/logo.jpg",
-  announcement_enabled: true,
+  announcement_enabled: false,
   announcement_text:
     "Fresh Burma Teak & K-Board Readyboard lots now seasoned and ready for dispatch in Mysuru",
   hero_eyebrow: "EST. 1971 · MYSURU, KARNATAKA",
