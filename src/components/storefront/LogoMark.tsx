@@ -19,7 +19,7 @@ export function LogoMark({
     <img
       src={imgSrc}
       alt={alt}
-      className={`bg-white p-0.5 ${className}`}
+      className={`rounded-xl bg-white p-0.5 shadow-xs ${className}`}
       onError={() => {
         if (imgSrc !== "/logo-fallback.svg") {
           setImgSrc("/logo-fallback.svg");

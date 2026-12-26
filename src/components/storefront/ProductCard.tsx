@@ -14,7 +14,7 @@ export function ProductCard({
   variant = "default",
   onSelect,
 }: ProductCardProps) {
-  const isObsidian = variant === "obsidian";
+  const isDark = variant === "obsidian";
   const primaryImage =
     product.images?.[0] ||
     "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80";
@@ -40,67 +40,67 @@ export function ProductCard({
   return (
     <article
       onClick={() => onSelect(product)}
-      className={`group cursor-pointer rounded-sm border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md flex flex-col overflow-hidden ${
-        isObsidian
-          ? "bg-[#1A1A1A] border-[#2E2D28] hover:border-[#E09F5A]/70 text-[#EAECE7]"
-          : "bg-[#EAECE7] border-[#C1BCAC] hover:border-[#494331] text-[#222222]"
+      className={`group cursor-pointer rounded-2xl border p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col overflow-hidden ${
+        isDark
+          ? "bg-[#2B2923] border-[#494331] hover:border-[#C1BCAC] text-[#DCE0D9]"
+          : "bg-[#E7EAE4] border-[#C1BCAC] hover:border-[#494331] text-[#222222] shadow-xs"
       }`}
     >
       {/* Image */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#222222]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#222222]">
         <img
           src={primaryImage}
           alt={product.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#222222]/75 via-[#222222]/10 to-transparent" />
 
         {/* Top badges */}
         <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {product.is_limited_arrival && (
-              <span className="inline-flex items-center gap-1 rounded-sm bg-[#E09F5A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#171717]">
-                <Sparkles className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#494331] border border-[#C1BCAC]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#DCE0D9]">
+                <Sparkles className="h-2.5 w-2.5 text-[#C1BCAC]" />
                 LIMITED LOT
               </span>
             )}
             {product.is_trending && !product.is_limited_arrival && (
-              <span className="inline-flex items-center rounded-sm bg-[#B87333] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#EAECE7]">
+              <span className="inline-flex items-center rounded-full bg-[#494331] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#DCE0D9]">
                 TRENDING
               </span>
             )}
             {product.scarcity_badge && (
-              <span className="inline-flex items-center rounded-sm bg-[#171717]/90 border border-[#E09F5A]/40 px-2 py-0.5 text-[10px] font-medium text-[#E09F5A]">
+              <span className="inline-flex items-center rounded-full bg-[#222222]/90 border border-[#C1BCAC]/40 px-2.5 py-0.5 text-[10px] font-medium text-[#C1BCAC]">
                 {product.scarcity_badge}
               </span>
             )}
           </div>
           {product.sku_lot_code && (
-            <span className="rounded-sm bg-[#171717]/85 px-2 py-0.5 font-mono text-[10px] text-[#C1BCAC] tabular-nums">
+            <span className="rounded-full bg-[#222222]/85 px-2.5 py-0.5 font-mono text-[10px] text-[#C1BCAC] tabular-nums">
               {product.sku_lot_code}
             </span>
           )}
         </div>
 
         {/* Bottom image overlay */}
-        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[#EAECE7]">
+        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[#DCE0D9]">
           <span className="font-medium tracking-wide uppercase">
             {product.species_name} · {product.origin}
           </span>
-          <span className="rounded-sm bg-black/55 px-1.5 py-0.5 text-[10px] text-[#EAECE7]">
+          <span className="rounded-full bg-[#222222]/70 px-2.5 py-0.5 text-[10px] text-[#DCE0D9]">
             {product.stock_status}
           </span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+      <div className="flex flex-1 flex-col justify-between px-2.5 pt-3.5 pb-2">
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span
-              className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                isObsidian ? "text-[#E09F5A]" : "text-[#878472]"
+              className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${
+                isDark ? "text-[#C1BCAC]" : "text-[#878472]"
               }`}
             >
               {product.grade}
@@ -108,7 +108,7 @@ export function ProductCard({
             {product.show_indicative_price && product.indicative_price_text ? (
               <span
                 className={`font-mono text-xs font-semibold tabular-nums ${
-                  isObsidian ? "text-[#EAECE7]" : "text-[#494331]"
+                  isDark ? "text-[#DCE0D9]" : "text-[#494331]"
                 }`}
               >
                 {product.indicative_price_text}
@@ -116,7 +116,7 @@ export function ProductCard({
             ) : (
               <span
                 className={`text-[10px] font-medium uppercase tracking-wider ${
-                  isObsidian ? "text-[#C1BCAC]" : "text-[#878472]"
+                  isDark ? "text-[#C1BCAC]" : "text-[#878472]"
                 }`}
               >
                 Ask Quote
@@ -130,7 +130,7 @@ export function ProductCard({
 
           <div
             className={`mt-2.5 flex items-center gap-1.5 font-mono text-xs tabular-nums ${
-              isObsidian ? "text-[#C1BCAC]" : "text-[#494331]"
+              isDark ? "text-[#C1BCAC]" : "text-[#494331]"
             }`}
           >
             {product.measurement_mode === "sheet" ? (
@@ -148,10 +148,10 @@ export function ProductCard({
             e.stopPropagation();
             onSelect(product);
           }}
-          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-sm px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-            isObsidian
-              ? "bg-[#E09F5A] text-[#171717] hover:bg-[#eab173]"
-              : "bg-[#171717] text-[#EAECE7] hover:bg-[#494331]"
+          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+            isDark
+              ? "bg-[#C1BCAC] text-[#222222] hover:bg-[#DCE0D9]"
+              : "bg-[#494331] text-[#DCE0D9] hover:bg-[#222222]"
           }`}
         >
           <span>Select Size &amp; Add to Cart</span>

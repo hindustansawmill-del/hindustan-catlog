@@ -2,15 +2,11 @@
 
 :root {
   --bg-canvas: #DCE0D9;
-  --bg-surface: #EAECE7;
+  --bg-surface: #E7EAE4;
   --border-sand: #C1BCAC;
   --text-muted: #878472;
   --accent-umber: #494331;
   --text-ink: #222222;
-  --obsidian: #171717;
-  --obsidian-soft: #1A1A1A;
-  --amber-teak: #E09F5A;
-  --copper-teak: #B87333;
   --whatsapp-green: #16A34A;
   --whatsapp-dark: #15803D;
 }
@@ -22,9 +18,6 @@
   --color-stone: var(--text-muted);
   --color-umber: var(--accent-umber);
   --color-ink: var(--text-ink);
-  --color-obsidian: var(--obsidian);
-  --color-amber-teak: var(--amber-teak);
-  --color-copper-teak: var(--copper-teak);
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -46,7 +39,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars for horizontal mobile carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

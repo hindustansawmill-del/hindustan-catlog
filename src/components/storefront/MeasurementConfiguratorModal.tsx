@@ -241,14 +241,14 @@ export function MeasurementConfiguratorModal({
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-md sm:rounded-sm border border-[#C1BCAC] bg-[#EAECE7] text-[#222222] shadow-2xl"
+        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
         <div className="flex items-center justify-between border-b border-[#C1BCAC] bg-[#DCE0D9] px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             {product.is_limited_arrival && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-[#E09F5A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#171717]">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#C1BCAC] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[#222222]">
                 <Sparkles className="h-2.5 w-2.5" />
                 Limited Lot
               </span>
@@ -261,7 +261,7 @@ export function MeasurementConfiguratorModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-1.5 text-[#222222] hover:bg-[#171717] hover:text-[#EAECE7] transition-colors"
+            className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-1.5 text-[#222222] hover:bg-[#222222] hover:text-[#E7EAE4] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -272,14 +272,14 @@ export function MeasurementConfiguratorModal({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left: Gallery & Specs */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#C1BCAC] bg-[#171717]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#C1BCAC] bg-[#222222]">
                 <img
                   src={images[activeImgIdx] || images[0]}
                   alt={product.name}
                   className="h-full w-full object-cover"
                 />
                 {product.scarcity_badge && (
-                  <span className="absolute bottom-3 left-3 rounded-sm bg-[#171717]/90 border border-[#E09F5A]/50 px-2.5 py-1 text-[11px] font-medium text-[#E09F5A]">
+                  <span className="absolute bottom-3 left-3 rounded-xl bg-[#222222]/90 border border-[#C1BCAC]/50 px-2.5 py-1 text-[11px] font-medium text-[#C1BCAC]">
                     {product.scarcity_badge}
                   </span>
                 )}
@@ -292,7 +292,7 @@ export function MeasurementConfiguratorModal({
                       key={`${img}-${i}`}
                       type="button"
                       onClick={() => setActiveImgIdx(i)}
-                      className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-sm border transition-all ${
+                      className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border transition-all ${
                         i === activeImgIdx
                           ? "border-[#494331] ring-2 ring-[#494331]"
                           : "border-[#C1BCAC] opacity-70 hover:opacity-100"
@@ -309,7 +309,7 @@ export function MeasurementConfiguratorModal({
               )}
 
               {/* Specifications Table */}
-              <div className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 p-3.5 text-xs space-y-2">
+              <div className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/60 p-3.5 text-xs space-y-2">
                 <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#494331]">
                   Timber Specifications
                 </div>
@@ -342,7 +342,7 @@ export function MeasurementConfiguratorModal({
                     {product.applications.map((app) => (
                       <span
                         key={app}
-                        className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2 py-0.5 text-[10px] font-medium text-[#494331]"
+                        className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2 py-0.5 text-[10px] font-medium text-[#494331]"
                       >
                         {app}
                       </span>
@@ -371,7 +371,7 @@ export function MeasurementConfiguratorModal({
                   </p>
 
                   {/* Pricing Policy Badge */}
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9] px-3 py-1.5 text-xs font-medium text-[#222222]">
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9] px-3 py-1.5 text-xs font-medium text-[#222222]">
                     <ShieldCheck className="h-4 w-4 text-[#494331]" />
                     {product.show_indicative_price &&
                     product.indicative_price_text ? (
@@ -392,7 +392,7 @@ export function MeasurementConfiguratorModal({
 
                 {/* MODE A: SAWN */}
                 {product.measurement_mode === "sawn" && (
-                  <div className="space-y-4 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
+                  <div className="space-y-4 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#494331]">
                       <Ruler className="h-4 w-4" />
                       <span>Configure Sawn Plank Dimensions</span>
@@ -412,10 +412,10 @@ export function MeasurementConfiguratorModal({
                               setSelectedLength(len);
                               setIsCustomLength(false);
                             }}
-                            className={`rounded-sm border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
                               !isCustomLength && selectedLength === len
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222] hover:border-[#494331]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] hover:border-[#494331]"
                             }`}
                           >
                             {len}&apos;
@@ -425,10 +425,10 @@ export function MeasurementConfiguratorModal({
                           <button
                             type="button"
                             onClick={() => setIsCustomLength(true)}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                               isCustomLength
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222] hover:border-[#494331]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] hover:border-[#494331]"
                             }`}
                           >
                             Custom ft
@@ -443,7 +443,7 @@ export function MeasurementConfiguratorModal({
                             min="1"
                             value={customLengthFt}
                             onChange={(e) => setCustomLengthFt(e.target.value)}
-                            className="w-28 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-28 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2.5 py-1.5 font-mono text-xs"
                             placeholder="e.g. 7.5"
                           />
                           <span className="text-xs text-[#878472]">ft</span>
@@ -472,10 +472,10 @@ export function MeasurementConfiguratorModal({
                               setSelectedSection(sec);
                               setIsCustomSection(false);
                             }}
-                            className={`rounded-sm border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
                               !isCustomSection && selectedSection === sec
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222] hover:border-[#494331]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] hover:border-[#494331]"
                             }`}
                           >
                             {sec}
@@ -485,10 +485,10 @@ export function MeasurementConfiguratorModal({
                           <button
                             type="button"
                             onClick={() => setIsCustomSection(true)}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                               isCustomSection
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222] hover:border-[#494331]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] hover:border-[#494331]"
                             }`}
                           >
                             Custom W × T
@@ -503,7 +503,7 @@ export function MeasurementConfiguratorModal({
                             min="0.5"
                             value={customWidthIn}
                             onChange={(e) => setCustomWidthIn(e.target.value)}
-                            className="w-20 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-20 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2.5 py-1.5 font-mono text-xs"
                             placeholder="W"
                           />
                           <span className="text-xs text-[#878472]">×</span>
@@ -513,7 +513,7 @@ export function MeasurementConfiguratorModal({
                             min="0.5"
                             value={customThickIn}
                             onChange={(e) => setCustomThickIn(e.target.value)}
-                            className="w-20 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-20 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2.5 py-1.5 font-mono text-xs"
                             placeholder="T"
                           />
                           <span className="text-xs text-[#878472]">inches</span>
@@ -539,10 +539,10 @@ export function MeasurementConfiguratorModal({
                             key={gr}
                             type="button"
                             onClick={() => setSelectedGrade(gr)}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                               selectedGrade === gr
-                                ? "border-[#494331] bg-[#494331] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222] hover:border-[#494331]"
+                                ? "border-[#494331] bg-[#494331] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] hover:border-[#494331]"
                             }`}
                           >
                             {gr}
@@ -552,7 +552,7 @@ export function MeasurementConfiguratorModal({
                     </div>
 
                     {/* Live CFT Estimator */}
-                    <div className="flex items-center justify-between rounded-sm border border-[#494331]/40 bg-[#171717] px-3.5 py-2.5 text-[#EAECE7]">
+                    <div className="flex items-center justify-between rounded-xl border border-[#494331]/40 bg-[#222222] px-3.5 py-2.5 text-[#E7EAE4]">
                       <div>
                         <div className="text-[10px] uppercase tracking-[0.16em] text-[#C1BCAC]">
                           Estimated Timber Volume
@@ -562,7 +562,7 @@ export function MeasurementConfiguratorModal({
                           {effectiveSection.t}&quot; × {quantity} pcs) ÷ 144
                         </div>
                       </div>
-                      <div className="font-mono text-lg font-bold text-[#E09F5A] tabular-nums">
+                      <div className="font-mono text-lg font-bold text-[#C1BCAC] tabular-nums">
                         {estimatedCft.toFixed(2)} CFT
                       </div>
                     </div>
@@ -571,7 +571,7 @@ export function MeasurementConfiguratorModal({
 
                 {/* MODE B: ROUND LOG */}
                 {product.measurement_mode === "round_log" && (
-                  <div className="space-y-4 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
+                  <div className="space-y-4 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#494331]">
                       <Ruler className="h-4 w-4" />
                       <span>Configure Round Log Specs</span>
@@ -593,10 +593,10 @@ export function MeasurementConfiguratorModal({
                             key={g}
                             type="button"
                             onClick={() => setSelectedGirth(g)}
-                            className={`rounded-sm border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
+                            className={`rounded-xl border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors ${
                               selectedGirth === g
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7] text-[#222222]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4] text-[#222222]"
                             }`}
                           >
                             {g}
@@ -606,10 +606,10 @@ export function MeasurementConfiguratorModal({
                           <button
                             type="button"
                             onClick={() => setSelectedGirth("Custom")}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${
                               selectedGirth === "Custom"
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4]"
                             }`}
                           >
                             Custom Girth
@@ -622,7 +622,7 @@ export function MeasurementConfiguratorModal({
                           value={customGirth}
                           onChange={(e) => setCustomGirth(e.target.value)}
                           placeholder='e.g. 42" – 54" mid-girth'
-                          className="mt-2 w-full rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-1.5 font-mono text-xs"
+                          className="mt-2 w-full rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-1.5 font-mono text-xs"
                         />
                       )}
                     </div>
@@ -643,10 +643,10 @@ export function MeasurementConfiguratorModal({
                             key={lr}
                             type="button"
                             onClick={() => setSelectedLengthRange(lr)}
-                            className={`rounded-sm border px-3 py-1.5 font-mono text-xs ${
+                            className={`rounded-xl border px-3 py-1.5 font-mono text-xs ${
                               selectedLengthRange === lr
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4]"
                             }`}
                           >
                             {lr}
@@ -671,10 +671,10 @@ export function MeasurementConfiguratorModal({
                             key={u}
                             type="button"
                             onClick={() => setSelectedLogUnit(u)}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${
                               selectedLogUnit === u
-                                ? "border-[#494331] bg-[#494331] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7]"
+                                ? "border-[#494331] bg-[#494331] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4]"
                             }`}
                           >
                             {u}
@@ -687,7 +687,7 @@ export function MeasurementConfiguratorModal({
 
                 {/* MODE C: SHEET (PLYWOOD & READYBOARDS) */}
                 {product.measurement_mode === "sheet" && (
-                  <div className="space-y-4 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
+                  <div className="space-y-4 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#494331]">
                       <Ruler className="h-4 w-4" />
                       <span>Configure Sheet &amp; Weight Variant</span>
@@ -707,10 +707,10 @@ export function MeasurementConfiguratorModal({
                                 setSelectedSheetSize(sz);
                                 setIsCustomSheet(false);
                               }}
-                              className={`rounded-sm border px-3 py-1.5 font-mono text-xs tabular-nums ${
+                              className={`rounded-xl border px-3 py-1.5 font-mono text-xs tabular-nums ${
                                 !isCustomSheet && selectedSheetSize === sz
-                                  ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                  : "border-[#C1BCAC] bg-[#EAECE7]"
+                                  ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                  : "border-[#C1BCAC] bg-[#E7EAE4]"
                               }`}
                             >
                               {sz}
@@ -721,10 +721,10 @@ export function MeasurementConfiguratorModal({
                           <button
                             type="button"
                             onClick={() => setIsCustomSheet(true)}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
+                            className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${
                               isCustomSheet
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4]"
                             }`}
                           >
                             Custom Size
@@ -737,14 +737,14 @@ export function MeasurementConfiguratorModal({
                             type="number"
                             value={customSheetL}
                             onChange={(e) => setCustomSheetL(e.target.value)}
-                            className="w-20 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-20 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2.5 py-1.5 font-mono text-xs"
                           />
                           <span className="text-xs">×</span>
                           <input
                             type="number"
                             value={customSheetW}
                             onChange={(e) => setCustomSheetW(e.target.value)}
-                            className="w-20 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-2.5 py-1.5 font-mono text-xs"
+                            className="w-20 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-2.5 py-1.5 font-mono text-xs"
                           />
                           <span className="text-xs text-[#878472]">ft</span>
                         </div>
@@ -767,10 +767,10 @@ export function MeasurementConfiguratorModal({
                             key={vr}
                             type="button"
                             onClick={() => setSelectedVariant(vr)}
-                            className={`rounded-sm border px-3 py-1.5 font-mono text-xs ${
+                            className={`rounded-xl border px-3 py-1.5 font-mono text-xs ${
                               selectedVariant === vr
-                                ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                                : "border-[#C1BCAC] bg-[#EAECE7]"
+                                ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                                : "border-[#C1BCAC] bg-[#E7EAE4]"
                             }`}
                           >
                             {vr}
@@ -790,10 +790,10 @@ export function MeasurementConfiguratorModal({
                               key={br}
                               type="button"
                               onClick={() => setSelectedBrand(br)}
-                              className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
+                              className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${
                                 selectedBrand === br
-                                  ? "border-[#494331] bg-[#494331] text-[#EAECE7]"
-                                  : "border-[#C1BCAC] bg-[#EAECE7]"
+                                  ? "border-[#494331] bg-[#494331] text-[#E7EAE4]"
+                                  : "border-[#C1BCAC] bg-[#E7EAE4]"
                               }`}
                             >
                               {br}
@@ -803,7 +803,7 @@ export function MeasurementConfiguratorModal({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between rounded-sm border border-[#494331]/40 bg-[#171717] px-3.5 py-2.5 text-[#EAECE7]">
+                    <div className="flex items-center justify-between rounded-xl border border-[#494331]/40 bg-[#222222] px-3.5 py-2.5 text-[#E7EAE4]">
                       <div>
                         <div className="text-[10px] uppercase tracking-[0.16em] text-[#C1BCAC]">
                           Total Sheet Coverage
@@ -813,7 +813,7 @@ export function MeasurementConfiguratorModal({
                           {quantity} sheets
                         </div>
                       </div>
-                      <div className="font-mono text-lg font-bold text-[#E09F5A] tabular-nums">
+                      <div className="font-mono text-lg font-bold text-[#C1BCAC] tabular-nums">
                         {estimatedSqft} Sq.Ft
                       </div>
                     </div>
@@ -822,7 +822,7 @@ export function MeasurementConfiguratorModal({
 
                 {/* MODE D: STANDARD */}
                 {product.measurement_mode === "standard" && (
-                  <div className="space-y-3 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
+                  <div className="space-y-3 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#494331]">
                       Select Specification
                     </label>
@@ -834,10 +834,10 @@ export function MeasurementConfiguratorModal({
                           key={sp}
                           type="button"
                           onClick={() => setSelectedStandardSpec(sp)}
-                          className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
+                          className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${
                             selectedStandardSpec === sp
-                              ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                              : "border-[#C1BCAC] bg-[#EAECE7]"
+                              ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                              : "border-[#C1BCAC] bg-[#E7EAE4]"
                           }`}
                         >
                           {sp}
@@ -861,7 +861,7 @@ export function MeasurementConfiguratorModal({
                         : "Pieces / Nos"}
                       )
                     </label>
-                    <div className="flex items-center rounded-sm border border-[#C1BCAC] bg-[#EAECE7]">
+                    <div className="flex items-center rounded-xl border border-[#C1BCAC] bg-[#E7EAE4]">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -899,7 +899,7 @@ export function MeasurementConfiguratorModal({
                       value={cuttingNote}
                       onChange={(e) => setCuttingNote(e.target.value)}
                       placeholder='e.g. "Need 12 pcs cut to 7&apos;6&quot;, planed finish"'
-                      className="w-full rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-2.5 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-2.5 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -910,9 +910,9 @@ export function MeasurementConfiguratorModal({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-sm bg-[#171717] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#EAECE7] hover:bg-[#494331] transition-colors"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#222222] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#E7EAE4] hover:bg-[#494331] transition-colors"
                 >
-                  <ShoppingBag className="h-4 w-4 text-[#E09F5A]" />
+                  <ShoppingBag className="h-4 w-4 text-[#C1BCAC]" />
                   <span>Add to Enquiry Cart</span>
                   <Check className="h-4 w-4 opacity-70" />
                 </button>

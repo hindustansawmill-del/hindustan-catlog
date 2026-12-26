@@ -420,18 +420,18 @@ export function AdminDashboardClient({
   return (
     <div className="min-h-screen bg-[#DCE0D9] text-[#222222]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#2E2D28] bg-[#171717] text-[#EAECE7]">
+      <header className="sticky top-0 z-30 border-b border-[#2E2D28] bg-[#222222] text-[#E7EAE4]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <LogoMark
               src={settings.logo_url}
-              className="h-9 w-9 rounded-sm object-contain"
+              className="h-9 w-9 rounded-xl object-contain"
             />
             <div>
               <div className="font-serif text-lg font-bold leading-none">
                 Hindustan CMS
               </div>
-              <div className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-[#E09F5A]">
+              <div className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-[#C1BCAC]">
                 {isDemoMode
                   ? "Demo Preview Mode"
                   : adminEmail || "Authenticated Admin"}
@@ -443,15 +443,15 @@ export function AdminDashboardClient({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#3a3832] px-3 py-1.5 text-xs text-[#EAECE7] hover:border-[#E09F5A]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#3a3832] px-3 py-1.5 text-xs text-[#E7EAE4] hover:border-[#C1BCAC]"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-[#E09F5A]" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#C1BCAC]" />
               <span className="hidden sm:inline">View Live Catalog</span>
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#3a3832] px-3 py-1.5 text-xs text-[#C1BCAC] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#3a3832] px-3 py-1.5 text-xs text-[#C1BCAC] hover:text-white"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -477,7 +477,7 @@ export function AdminDashboardClient({
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                   active
-                    ? "border-[#E09F5A] text-[#E09F5A]"
+                    ? "border-[#C1BCAC] text-[#C1BCAC]"
                     : "border-transparent text-[#C1BCAC] hover:text-white"
                 }`}
               >
@@ -491,20 +491,20 @@ export function AdminDashboardClient({
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {schemaMissing && (
-          <div className="mb-6 rounded-sm border border-[#E09F5A] bg-[#171717] p-4 sm:p-5 text-xs text-[#EAECE7] shadow-md">
+          <div className="mb-6 rounded-xl border border-[#C1BCAC] bg-[#222222] p-4 sm:p-5 text-xs text-[#E7EAE4] shadow-md">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-semibold text-[#E09F5A] uppercase tracking-wider">
+                <p className="font-semibold text-[#C1BCAC] uppercase tracking-wider">
                   Database Tables &amp; Storage Bucket Not Initialized Yet
                 </p>
                 <p className="mt-1 text-[#C1BCAC]">
                   Your Supabase project is connected, but{" "}
-                  <code className="font-mono text-[#EAECE7]">
+                  <code className="font-mono text-[#E7EAE4]">
                     supabase/schema.sql
                   </code>{" "}
                   has not been executed in your Supabase SQL Editor yet. Run it
                   once to create all tables, seed data, and the{" "}
-                  <code className="font-mono text-[#EAECE7]">
+                  <code className="font-mono text-[#E7EAE4]">
                     catalog-images
                   </code>{" "}
                   upload bucket.
@@ -518,7 +518,7 @@ export function AdminDashboardClient({
                       await navigator.clipboard.writeText(schemaSql);
                       notify("Copied supabase/schema.sql to clipboard!");
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-[#E09F5A] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#E09F5A] hover:bg-[#E09F5A]/10"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#C1BCAC] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#C1BCAC] hover:bg-[#C1BCAC]/10"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     Copy schema.sql
@@ -528,7 +528,7 @@ export function AdminDashboardClient({
                   href="https://supabase.com/dashboard/project/wlfeqgscefyoazyaabcs/sql/new"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-[#E09F5A] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#171717] hover:bg-[#eab173]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#C1BCAC] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#222222] hover:bg-[#DCE0D9]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Open SQL Editor
@@ -540,31 +540,31 @@ export function AdminDashboardClient({
 
         {/* Quick Stats Bar */}
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-3.5 shadow-xs">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-3.5 shadow-xs">
             <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#878472]">
               Total Products
             </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[#171717] tabular-nums">
+            <div className="mt-1 font-mono text-2xl font-bold text-[#222222] tabular-nums">
               {products.length}
             </div>
           </div>
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#171717] p-3.5 text-[#EAECE7] shadow-xs">
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E09F5A]">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#222222] p-3.5 text-[#E7EAE4] shadow-xs">
+            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C1BCAC]">
               Limited Arrivals
             </div>
             <div className="mt-1 font-mono text-2xl font-bold tabular-nums">
               {products.filter((p) => p.is_limited_arrival).length}
             </div>
           </div>
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-3.5 shadow-xs">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-3.5 shadow-xs">
             <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#878472]">
               Trending Woods
             </div>
-            <div className="mt-1 font-mono text-2xl font-bold text-[#B87333] tabular-nums">
+            <div className="mt-1 font-mono text-2xl font-bold text-[#494331] tabular-nums">
               {products.filter((p) => p.is_trending).length}
             </div>
           </div>
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-3.5 shadow-xs">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-3.5 shadow-xs">
             <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#878472]">
               New Enquiries
             </div>
@@ -574,8 +574,8 @@ export function AdminDashboardClient({
           </div>
         </div>
         {isDemoMode && (
-          <div className="mb-6 rounded-sm border border-[#E09F5A] bg-[#171717] p-4 text-xs text-[#EAECE7]">
-            <strong className="text-[#E09F5A]">Demo Mode Active:</strong>{" "}
+          <div className="mb-6 rounded-xl border border-[#C1BCAC] bg-[#222222] p-4 text-xs text-[#E7EAE4]">
+            <strong className="text-[#C1BCAC]">Demo Mode Active:</strong>{" "}
             Supabase environment variables are not configured in{" "}
             <code className="font-mono">.env.local</code> yet. You can test the
             entire Admin CMS UI below; connect your fresh Supabase project and
@@ -595,16 +595,16 @@ export function AdminDashboardClient({
                   value={prodSearch}
                   onChange={(e) => setProdSearch(e.target.value)}
                   placeholder="Search products, lots, species..."
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-[#EAECE7] py-2 pl-9 pr-3 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] py-2 pl-9 pr-3 text-xs"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setEditingProduct({})}
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#171717] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#EAECE7] hover:bg-[#494331]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#222222] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#E7EAE4] hover:bg-[#494331]"
               >
-                <Plus className="h-4 w-4 text-[#E09F5A]" />
+                <Plus className="h-4 w-4 text-[#C1BCAC]" />
                 <span>Add Wood Product</span>
               </button>
             </div>
@@ -613,7 +613,7 @@ export function AdminDashboardClient({
               {filteredProducts.map((p) => (
                 <div
                   key={p.id}
-                  className="flex flex-col gap-3 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <img
@@ -622,7 +622,7 @@ export function AdminDashboardClient({
                         "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=400&q=60"
                       }
                       alt={p.name}
-                      className="h-16 w-16 shrink-0 rounded-sm border border-[#C1BCAC] object-cover"
+                      className="h-16 w-16 shrink-0 rounded-xl border border-[#C1BCAC] object-cover"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -630,7 +630,7 @@ export function AdminDashboardClient({
                           {p.name}
                         </h3>
                         {p.sku_lot_code && (
-                          <span className="rounded-sm bg-[#DCE0D9] px-1.5 py-0.5 font-mono text-[10px] text-[#494331]">
+                          <span className="rounded-xl bg-[#DCE0D9] px-1.5 py-0.5 font-mono text-[10px] text-[#494331]">
                             {p.sku_lot_code}
                           </span>
                         )}
@@ -649,9 +649,9 @@ export function AdminDashboardClient({
                       onClick={() =>
                         handleQuickToggle(p, "is_limited_arrival")
                       }
-                      className={`inline-flex items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-semibold ${
                         p.is_limited_arrival
-                          ? "border-[#E09F5A] bg-[#171717] text-[#E09F5A]"
+                          ? "border-[#C1BCAC] bg-[#222222] text-[#C1BCAC]"
                           : "border-[#C1BCAC] bg-[#DCE0D9] text-[#878472]"
                       }`}
                     >
@@ -662,9 +662,9 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => handleQuickToggle(p, "is_trending")}
-                      className={`inline-flex items-center gap-1 rounded-sm border px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-semibold ${
                         p.is_trending
-                          ? "border-[#B87333] bg-[#B87333] text-white"
+                          ? "border-[#494331] bg-[#494331] text-white"
                           : "border-[#C1BCAC] bg-[#DCE0D9] text-[#878472]"
                       }`}
                     >
@@ -675,7 +675,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => handleQuickToggle(p, "is_published")}
-                      className={`rounded-sm border px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`rounded-xl border px-2.5 py-1 text-[11px] font-semibold ${
                         p.is_published
                           ? "border-[#16A34A] bg-[#16A34A]/15 text-[#15803D]"
                           : "border-[#C1BCAC] bg-[#DCE0D9] text-[#878472]"
@@ -687,7 +687,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => setEditingProduct(p)}
-                      className="rounded-sm border border-[#C1BCAC] bg-white p-1.5 hover:border-[#494331]"
+                      className="rounded-xl border border-[#C1BCAC] bg-white p-1.5 hover:border-[#494331]"
                       title="Edit"
                     >
                       <Edit3 className="h-4 w-4" />
@@ -696,7 +696,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => handleDuplicateProduct(p)}
-                      className="rounded-sm border border-[#C1BCAC] bg-white p-1.5 hover:border-[#494331]"
+                      className="rounded-xl border border-[#C1BCAC] bg-white p-1.5 hover:border-[#494331]"
                       title="Duplicate"
                     >
                       <Copy className="h-4 w-4" />
@@ -705,7 +705,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => handleDeleteProduct(p.id)}
-                      className="rounded-sm border border-[#C1BCAC] bg-white p-1.5 text-red-600 hover:border-red-600"
+                      className="rounded-xl border border-[#C1BCAC] bg-white p-1.5 text-red-600 hover:border-red-600"
                       title="Delete"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -721,7 +721,7 @@ export function AdminDashboardClient({
         {activeTab === "taxonomy" && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Categories */}
-            <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-5 space-y-4">
+            <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-5 space-y-4">
               <h2 className="font-serif text-2xl font-semibold">Categories</h2>
               <form onSubmit={handleAddCategory} className="flex gap-2">
                 <input
@@ -729,11 +729,11 @@ export function AdminDashboardClient({
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
                   placeholder="New Category Name"
-                  className="flex-1 rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="flex-1 rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="rounded-sm bg-[#171717] px-4 py-2 text-xs font-bold uppercase text-[#EAECE7]"
+                  className="rounded-xl bg-[#222222] px-4 py-2 text-xs font-bold uppercase text-[#E7EAE4]"
                 >
                   Add
                 </button>
@@ -754,7 +754,7 @@ export function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => handleToggleCategoryVisibility(c)}
-                        className={`rounded-sm border px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-xl border px-2 py-0.5 text-[10px] font-semibold ${
                           c.is_visible
                             ? "border-[#16A34A] text-[#15803D]"
                             : "border-[#C1BCAC] text-[#878472]"
@@ -776,7 +776,7 @@ export function AdminDashboardClient({
             </div>
 
             {/* Species */}
-            <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-5 space-y-4">
+            <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-5 space-y-4">
               <h2 className="font-serif text-2xl font-semibold">
                 Wood Species
               </h2>
@@ -786,21 +786,21 @@ export function AdminDashboardClient({
                   value={newSpeciesName}
                   onChange={(e) => setNewSpeciesName(e.target.value)}
                   placeholder="New Species (e.g. Burma Sal)"
-                  className="flex-1 rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="flex-1 rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
                 <select
                   value={newSpeciesOrigin}
                   onChange={(e) =>
                     setNewSpeciesOrigin(e.target.value as "Imported" | "Local")
                   }
-                  className="rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-2 text-xs"
+                  className="rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-2 text-xs"
                 >
                   <option value="Local">Local</option>
                   <option value="Imported">Imported</option>
                 </select>
                 <button
                   type="submit"
-                  className="rounded-sm bg-[#171717] px-4 py-2 text-xs font-bold uppercase text-[#EAECE7]"
+                  className="rounded-xl bg-[#222222] px-4 py-2 text-xs font-bold uppercase text-[#E7EAE4]"
                 >
                   Add
                 </button>
@@ -813,7 +813,7 @@ export function AdminDashboardClient({
                   >
                     <div>
                       <span className="font-semibold">{s.name}</span>
-                      <span className="ml-2 rounded-sm bg-[#DCE0D9] px-1.5 py-0.5 text-[10px] text-[#494331]">
+                      <span className="ml-2 rounded-xl bg-[#DCE0D9] px-1.5 py-0.5 text-[10px] text-[#494331]">
                         {s.origin_default}
                       </span>
                     </div>
@@ -834,7 +834,7 @@ export function AdminDashboardClient({
         {/* ==================== TAB 3: HOMEPAGE & HERO EDITOR ==================== */}
         {activeTab === "homepage" && (
           <div className="space-y-6">
-            <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-5 space-y-4">
+            <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-5 space-y-4">
               <h2 className="font-serif text-2xl font-semibold">
                 Announcement Bar &amp; Hero Section
               </h2>
@@ -864,7 +864,7 @@ export function AdminDashboardClient({
                   })
                 }
                 placeholder="Announcement ribbon text..."
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
@@ -878,7 +878,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setSettings({ ...settings, hero_eyebrow: e.target.value })
                     }
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
@@ -894,7 +894,7 @@ export function AdminDashboardClient({
                         hero_headline: e.target.value,
                       })
                     }
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                   />
                 </div>
               </div>
@@ -912,7 +912,7 @@ export function AdminDashboardClient({
                       hero_subheadline: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
 
@@ -930,7 +930,7 @@ export function AdminDashboardClient({
                         hero_primary_cta: e.target.value,
                       })
                     }
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
@@ -946,7 +946,7 @@ export function AdminDashboardClient({
                         hero_secondary_cta: e.target.value,
                       })
                     }
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                   />
                 </div>
               </div>
@@ -965,10 +965,10 @@ export function AdminDashboardClient({
                         hero_image_url: e.target.value,
                       })
                     }
-                    className="flex-1 rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                    className="flex-1 rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                   />
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#171717] px-3 py-2 text-xs font-semibold text-[#EAECE7]">
-                    <Upload className="h-3.5 w-3.5 text-[#E09F5A]" />
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#222222] px-3 py-2 text-xs font-semibold text-[#E7EAE4]">
+                    <Upload className="h-3.5 w-3.5 text-[#C1BCAC]" />
                     <span>Upload</span>
                     <input
                       type="file"
@@ -999,13 +999,13 @@ export function AdminDashboardClient({
                         .filter(Boolean),
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
             </div>
 
             {/* Section Controls */}
-            <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-5 space-y-4">
+            <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-5 space-y-4">
               <h2 className="font-serif text-2xl font-semibold">
                 Storefront Section Controls
               </h2>
@@ -1013,7 +1013,7 @@ export function AdminDashboardClient({
                 {sections.map((sec) => (
                   <div
                     key={sec.id}
-                    className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4 space-y-3"
+                    className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs font-bold uppercase text-[#494331]">
@@ -1051,7 +1051,7 @@ export function AdminDashboardClient({
                           )
                         }
                         placeholder="Section Title"
-                        className="rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
+                        className="rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
                       />
                       <input
                         type="text"
@@ -1066,7 +1066,7 @@ export function AdminDashboardClient({
                           )
                         }
                         placeholder="Section Subtitle"
-                        className="rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs sm:col-span-2"
+                        className="rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs sm:col-span-2"
                       />
                     </div>
                     <div>
@@ -1088,7 +1088,7 @@ export function AdminDashboardClient({
                             )
                           )
                         }
-                        className="w-24 rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1 font-mono text-xs"
+                        className="w-24 rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1 font-mono text-xs"
                       />
                     </div>
                   </div>
@@ -1101,7 +1101,7 @@ export function AdminDashboardClient({
                 type="button"
                 disabled={savingGlobal}
                 onClick={handleSaveSettingsAndSections}
-                className="rounded-sm bg-[#171717] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#EAECE7] hover:bg-[#494331]"
+                className="rounded-xl bg-[#222222] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#E7EAE4] hover:bg-[#494331]"
               >
                 {savingGlobal ? "Saving..." : "Save Homepage & Hero"}
               </button>
@@ -1111,7 +1111,7 @@ export function AdminDashboardClient({
 
         {/* ==================== TAB 4: WHATSAPP & BUSINESS SETTINGS ==================== */}
         {activeTab === "settings" && (
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-5 space-y-4">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-5 space-y-4">
             <h2 className="font-serif text-2xl font-semibold">
               WhatsApp, Business &amp; Footer Settings
             </h2>
@@ -1127,7 +1127,7 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setSettings({ ...settings, brand_name: e.target.value })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
               <div>
@@ -1143,7 +1143,7 @@ export function AdminDashboardClient({
                       heritage_tagline: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
               <div>
@@ -1159,7 +1159,7 @@ export function AdminDashboardClient({
                       whatsapp_number: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
                 />
               </div>
               <div>
@@ -1175,7 +1175,7 @@ export function AdminDashboardClient({
                       whatsapp_display: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
                 />
               </div>
               <div>
@@ -1188,7 +1188,7 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setSettings({ ...settings, email: e.target.value })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
               <div>
@@ -1204,7 +1204,7 @@ export function AdminDashboardClient({
                       google_maps_url: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
               </div>
             </div>
@@ -1219,7 +1219,7 @@ export function AdminDashboardClient({
                 onChange={(e) =>
                   setSettings({ ...settings, address: e.target.value })
                 }
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
 
@@ -1234,10 +1234,10 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setSettings({ ...settings, logo_url: e.target.value })
                   }
-                  className="flex-1 rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                  className="flex-1 rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
                 />
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#171717] px-3 py-2 text-xs font-semibold text-[#EAECE7]">
-                  <Upload className="h-3.5 w-3.5 text-[#E09F5A]" />
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#222222] px-3 py-2 text-xs font-semibold text-[#E7EAE4]">
+                  <Upload className="h-3.5 w-3.5 text-[#C1BCAC]" />
                   <span>Upload Logo</span>
                   <input
                     type="file"
@@ -1266,7 +1266,7 @@ export function AdminDashboardClient({
                       whatsapp_header_template: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
                 />
               </div>
               <div>
@@ -1282,7 +1282,7 @@ export function AdminDashboardClient({
                       whatsapp_footer_template: e.target.value,
                     })
                   }
-                  className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
                 />
               </div>
             </div>
@@ -1300,7 +1300,7 @@ export function AdminDashboardClient({
                     footer_copyright: e.target.value,
                   })
                 }
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
 
@@ -1309,7 +1309,7 @@ export function AdminDashboardClient({
                 type="button"
                 disabled={savingGlobal}
                 onClick={handleSaveSettingsAndSections}
-                className="rounded-sm bg-[#171717] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#EAECE7] hover:bg-[#494331]"
+                className="rounded-xl bg-[#222222] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#E7EAE4] hover:bg-[#494331]"
               >
                 {savingGlobal ? "Saving..." : "Save Business & WhatsApp Settings"}
               </button>
@@ -1330,10 +1330,10 @@ export function AdminDashboardClient({
                     key={st}
                     type="button"
                     onClick={() => setEnquiryStatusFilter(st)}
-                    className={`rounded-sm border px-3 py-1 text-xs font-semibold ${
+                    className={`rounded-xl border px-3 py-1 text-xs font-semibold ${
                       enquiryStatusFilter === st
-                        ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                        : "border-[#C1BCAC] bg-[#EAECE7] text-[#494331]"
+                        ? "border-[#222222] bg-[#222222] text-[#E7EAE4]"
+                        : "border-[#C1BCAC] bg-[#E7EAE4] text-[#494331]"
                     }`}
                   >
                     {st}
@@ -1343,7 +1343,7 @@ export function AdminDashboardClient({
             </div>
 
             {filteredEnquiries.length === 0 ? (
-              <div className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-10 text-center text-xs text-[#878472]">
+              <div className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-10 text-center text-xs text-[#878472]">
                 No enquiries recorded in this status yet. Enquiries triggered
                 via &quot;Ask Pricing in WhatsApp&quot; appear here
                 automatically.
@@ -1359,7 +1359,7 @@ export function AdminDashboardClient({
                   return (
                     <div
                       key={enq.id}
-                      className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-4 space-y-3"
+                      className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-4 space-y-3"
                     >
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                         <div>
@@ -1389,7 +1389,7 @@ export function AdminDashboardClient({
                                 status: e.target.value as EnquiryStatus,
                               })
                             }
-                            className="rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs font-semibold"
+                            className="rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs font-semibold"
                           >
                             <option value="New">New</option>
                             <option value="Quoted">Quoted</option>
@@ -1403,7 +1403,7 @@ export function AdminDashboardClient({
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-sm bg-[#16A34A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15803D]"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#15803D]"
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
                             <span>Reply on WhatsApp</span>
@@ -1411,7 +1411,7 @@ export function AdminDashboardClient({
                         </div>
                       </div>
 
-                      <div className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/50 p-2.5 font-mono text-[11px] whitespace-pre-wrap text-[#222222]">
+                      <div className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/50 p-2.5 font-mono text-[11px] whitespace-pre-wrap text-[#222222]">
                         {enq.whatsapp_message}
                       </div>
 
@@ -1426,7 +1426,7 @@ export function AdminDashboardClient({
                           }
                         }}
                         placeholder="Add internal yard / quotation notes (auto-saves on blur)..."
-                        className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
+                        className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
                       />
                     </div>
                   );
@@ -1438,8 +1438,8 @@ export function AdminDashboardClient({
       </main>
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-sm border border-[#E09F5A] bg-[#171717] px-4 py-2.5 text-xs font-medium text-[#EAECE7] shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-[#E09F5A]" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#C1BCAC] bg-[#222222] px-4 py-2.5 text-xs font-medium text-[#E7EAE4] shadow-xl">
+          <CheckCircle2 className="h-4 w-4 text-[#C1BCAC]" />
           <span>{toast}</span>
         </div>
       )}

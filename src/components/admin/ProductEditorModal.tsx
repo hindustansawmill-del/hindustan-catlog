@@ -293,17 +293,17 @@ export function ProductEditorModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-sm border border-[#C1BCAC] bg-[#EAECE7] text-[#222222] shadow-2xl"
+        className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#C1BCAC] bg-[#171717] px-5 py-3.5 text-[#EAECE7]">
+        <div className="flex items-center justify-between border-b border-[#C1BCAC] bg-[#222222] px-5 py-3.5 text-[#E7EAE4]">
           <h2 className="font-serif text-xl font-semibold">
             {isNew ? "Add New Timber / Wood Product" : `Edit: ${product.name}`}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-sm border border-[#3a3832] p-1 text-[#EAECE7]"
+            className="rounded-xl border border-[#3a3832] p-1 text-[#E7EAE4]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -327,7 +327,7 @@ export function ProductEditorModal({
                   setName(e.target.value);
                   if (isNew) setSlug(slugify(e.target.value));
                 }}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
 
@@ -340,7 +340,7 @@ export function ProductEditorModal({
                 value={skuLotCode}
                 onChange={(e) => setSkuLotCode(e.target.value)}
                 placeholder="e.g. LOT #T-402"
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
               />
             </div>
 
@@ -351,7 +351,7 @@ export function ProductEditorModal({
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -368,7 +368,7 @@ export function ProductEditorModal({
               <select
                 value={speciesId}
                 onChange={(e) => setSpeciesId(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               >
                 {speciesList.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -385,7 +385,7 @@ export function ProductEditorModal({
               <select
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value as OriginType)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               >
                 <option value="Imported">Imported</option>
                 <option value="Local">Local</option>
@@ -399,7 +399,7 @@ export function ProductEditorModal({
               <select
                 value={stockStatus}
                 onChange={(e) => setStockStatus(e.target.value as StockStatus)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               >
                 <option value="In Stock">In Stock</option>
                 <option value="Limited Lot">Limited Lot</option>
@@ -416,7 +416,7 @@ export function ProductEditorModal({
                 type="text"
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
 
@@ -428,13 +428,13 @@ export function ProductEditorModal({
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 font-mono text-xs"
               />
             </div>
           </div>
 
           {/* Placement Toggles */}
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
             <div className="text-xs font-bold uppercase tracking-wider text-[#494331]">
               Homepage Placement &amp; Visibility
             </div>
@@ -475,7 +475,7 @@ export function ProductEditorModal({
                   value={scarcityBadge}
                   onChange={(e) => setScarcityBadge(e.target.value)}
                   placeholder='Scarcity badge e.g. "Only 14 Logs Remaining"'
-                  className="rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
+                  className="rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
                 />
                 <input
                   type="number"
@@ -484,7 +484,7 @@ export function ProductEditorModal({
                     setLimitedSortOrder(parseInt(e.target.value) || 0)
                   }
                   placeholder="Limited Arrivals Sort Order"
-                  className="rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 font-mono text-xs"
+                  className="rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 font-mono text-xs"
                 />
               </div>
             )}
@@ -500,14 +500,14 @@ export function ProductEditorModal({
                   onChange={(e) =>
                     setTrendingSortOrder(parseInt(e.target.value) || 0)
                   }
-                  className="w-24 rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1 font-mono text-xs"
+                  className="w-24 rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1 font-mono text-xs"
                 />
               </div>
             )}
           </div>
 
           {/* Measurement Configurator Mode */}
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold uppercase tracking-wider text-[#494331]">
                 Measurement Configurator Mode
@@ -528,7 +528,7 @@ export function ProductEditorModal({
               onChange={(e) =>
                 setMeasurementMode(e.target.value as MeasurementMode)
               }
-              className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs font-semibold"
+              className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs font-semibold"
             >
               <option value="sawn">
                 Mode A: Sawn Sizes / Wooden Planks (CFT Calculator)
@@ -554,7 +554,7 @@ export function ProductEditorModal({
                     type="text"
                     value={lengthsCsv}
                     onChange={(e) => setLengthsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -565,7 +565,7 @@ export function ProductEditorModal({
                     type="text"
                     value={sectionsCsv}
                     onChange={(e) => setSectionsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -576,7 +576,7 @@ export function ProductEditorModal({
                     type="text"
                     value={gradesCsv}
                     onChange={(e) => setGradesCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -592,7 +592,7 @@ export function ProductEditorModal({
                     type="text"
                     value={girthCsv}
                     onChange={(e) => setGirthCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -603,7 +603,7 @@ export function ProductEditorModal({
                     type="text"
                     value={lengthRangesCsv}
                     onChange={(e) => setLengthRangesCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -614,7 +614,7 @@ export function ProductEditorModal({
                     type="text"
                     value={unitOptionsCsv}
                     onChange={(e) => setUnitOptionsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -630,7 +630,7 @@ export function ProductEditorModal({
                     type="text"
                     value={sheetSizesCsv}
                     onChange={(e) => setSheetSizesCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -641,7 +641,7 @@ export function ProductEditorModal({
                     type="text"
                     value={variantsCsv}
                     onChange={(e) => setVariantsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -652,7 +652,7 @@ export function ProductEditorModal({
                     type="text"
                     value={brandsCsv}
                     onChange={(e) => setBrandsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -668,7 +668,7 @@ export function ProductEditorModal({
                     type="text"
                     value={specPresetsCsv}
                     onChange={(e) => setSpecPresetsCsv(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
                   />
                 </div>
                 <div>
@@ -679,7 +679,7 @@ export function ProductEditorModal({
                     type="text"
                     value={unitLabel}
                     onChange={(e) => setUnitLabel(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-white px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -687,13 +687,13 @@ export function ProductEditorModal({
           </div>
 
           {/* Images Manager */}
-          <div className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
+          <div className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/60 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold uppercase tracking-wider text-[#494331]">
                 Product Images (First image is primary)
               </div>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#171717] px-3 py-1.5 text-[11px] font-semibold text-[#EAECE7] hover:bg-[#494331]">
-                <Upload className="h-3.5 w-3.5 text-[#E09F5A]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#222222] px-3 py-1.5 text-[11px] font-semibold text-[#E7EAE4] hover:bg-[#494331]">
+                <Upload className="h-3.5 w-3.5 text-[#C1BCAC]" />
                 <span>{uploading ? "Uploading..." : "Upload Image"}</span>
                 <input
                   type="file"
@@ -710,7 +710,7 @@ export function ProductEditorModal({
                 value={newImageUrl}
                 onChange={(e) => setNewImageUrl(e.target.value)}
                 placeholder="Or paste image URL (https://...)"
-                className="flex-1 rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
+                className="flex-1 rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 text-xs"
               />
               <button
                 type="button"
@@ -720,7 +720,7 @@ export function ProductEditorModal({
                     setNewImageUrl("");
                   }
                 }}
-                className="inline-flex items-center gap-1 rounded-sm border border-[#494331] px-3 py-1.5 text-xs font-semibold"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#494331] px-3 py-1.5 text-xs font-semibold"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add URL
@@ -732,12 +732,12 @@ export function ProductEditorModal({
                 {images.map((img, i) => (
                   <div
                     key={`${img}-${i}`}
-                    className="relative rounded-sm border border-[#C1BCAC] bg-white p-1"
+                    className="relative rounded-xl border border-[#C1BCAC] bg-white p-1"
                   >
                     <img
                       src={img}
                       alt=""
-                      className="h-20 w-full object-cover rounded-sm"
+                      className="h-20 w-full object-cover rounded-xl"
                     />
                     <div className="mt-1 flex items-center justify-between text-[10px]">
                       <span className="font-mono text-[#878472]">
@@ -788,7 +788,7 @@ export function ProductEditorModal({
                 type="text"
                 value={seasoningStatus}
                 onChange={(e) => setSeasoningStatus(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
             <div>
@@ -799,7 +799,7 @@ export function ProductEditorModal({
                 type="text"
                 value={moistureDurability}
                 onChange={(e) => setMoistureDurability(e.target.value)}
-                className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
               />
             </div>
           </div>
@@ -839,7 +839,7 @@ export function ProductEditorModal({
                 value={indicativePriceText}
                 onChange={(e) => setIndicativePriceText(e.target.value)}
                 placeholder="e.g. From ₹3,400 / CFT"
-                className="rounded-sm border border-[#C1BCAC] bg-white px-3 py-1.5 font-mono text-xs"
+                className="rounded-xl border border-[#C1BCAC] bg-white px-3 py-1.5 font-mono text-xs"
               />
             )}
           </div>
@@ -852,12 +852,12 @@ export function ProductEditorModal({
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-sm border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#C1BCAC] bg-white px-3 py-2 text-xs"
             />
           </div>
 
           {errorMsg && (
-            <p className="rounded-sm bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+            <p className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
               {errorMsg}
             </p>
           )}
@@ -866,14 +866,14 @@ export function ProductEditorModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-sm border border-[#C1BCAC] px-4 py-2 text-xs font-semibold"
+              className="rounded-xl border border-[#C1BCAC] px-4 py-2 text-xs font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-sm bg-[#171717] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#EAECE7] hover:bg-[#494331] disabled:opacity-60"
+              className="rounded-xl bg-[#222222] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#E7EAE4] hover:bg-[#494331] disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Product"}
             </button>

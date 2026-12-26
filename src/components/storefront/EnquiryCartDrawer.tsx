@@ -134,13 +134,13 @@ export function EnquiryCartDrawer({
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-full max-w-lg flex-col border-l border-[#C1BCAC] bg-[#EAECE7] text-[#222222] shadow-2xl"
+        className="flex h-full w-full max-w-lg flex-col border-l border-[#C1BCAC] bg-[#E7EAE4] text-[#222222] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#C1BCAC] bg-[#171717] px-5 py-4 text-[#EAECE7]">
+        <div className="flex items-center justify-between border-b border-[#C1BCAC] bg-[#222222] px-5 py-4 text-[#E7EAE4]">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 text-[#E09F5A]" />
+            <ShoppingBag className="h-5 w-5 text-[#C1BCAC]" />
             <div>
               <h2 className="font-serif text-xl font-semibold leading-none">
                 Timber Enquiry Cart
@@ -157,7 +157,7 @@ export function EnquiryCartDrawer({
               <button
                 type="button"
                 onClick={onClearCart}
-                className="rounded-sm border border-[#3a3832] px-2 py-1 text-[10px] uppercase tracking-wider text-[#C1BCAC] hover:text-white"
+                className="rounded-xl border border-[#3a3832] px-2 py-1 text-[10px] uppercase tracking-wider text-[#C1BCAC] hover:text-white"
               >
                 Clear
               </button>
@@ -166,7 +166,7 @@ export function EnquiryCartDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close cart"
-              className="rounded-sm border border-[#3a3832] p-1.5 text-[#EAECE7] hover:bg-[#2a2925]"
+              className="rounded-xl border border-[#3a3832] p-1.5 text-[#E7EAE4] hover:bg-[#2a2925]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -190,13 +190,13 @@ export function EnquiryCartDrawer({
             items.map((item) => (
               <div
                 key={item.cartItemId}
-                className="rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/65 p-3.5"
+                className="rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/65 p-3.5"
               >
                 <div className="flex gap-3">
                   <img
                     src={item.thumbnail}
                     alt={item.productName}
-                    className="h-16 w-16 shrink-0 rounded-sm border border-[#C1BCAC] object-cover"
+                    className="h-16 w-16 shrink-0 rounded-xl border border-[#C1BCAC] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
@@ -225,7 +225,7 @@ export function EnquiryCartDrawer({
                     )}
 
                     <div className="mt-2.5 flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center rounded-sm border border-[#C1BCAC] bg-[#EAECE7]">
+                      <div className="inline-flex items-center rounded-xl border border-[#C1BCAC] bg-[#E7EAE4]">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.cartItemId, -1)}
@@ -268,7 +268,7 @@ export function EnquiryCartDrawer({
         {items.length > 0 && (
           <div className="border-t border-[#C1BCAC] bg-[#DCE0D9] p-4 sm:p-5 space-y-3.5">
             {/* Totals Bar */}
-            <div className="grid grid-cols-3 gap-2 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-2.5 text-center">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-2.5 text-center">
               <div>
                 <div className="text-[10px] uppercase tracking-wider text-[#878472]">
                   Products
@@ -305,28 +305,28 @@ export function EnquiryCartDrawer({
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Customer / Firm Name *"
-                className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-2 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-2 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
               />
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="WhatsApp / Mobile Number *"
-                className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-2 font-mono text-xs text-[#222222] placeholder:font-sans placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-2 font-mono text-xs text-[#222222] placeholder:font-sans placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
               />
               <input
                 type="text"
                 value={deliveryLocation}
                 onChange={(e) => setDeliveryLocation(e.target.value)}
                 placeholder="Delivery Location / City *"
-                className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-2 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-2 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
               />
               <input
                 type="text"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value.toUpperCase())}
                 placeholder="GSTIN (Optional for B2B)"
-                className="rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-3 py-2 font-mono text-xs text-[#222222] placeholder:font-sans placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                className="rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-3 py-2 font-mono text-xs text-[#222222] placeholder:font-sans placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
               />
             </div>
 
@@ -339,7 +339,7 @@ export function EnquiryCartDrawer({
                 type="button"
                 disabled={submitting}
                 onClick={handleAskWhatsApp}
-                className="flex w-full items-center justify-center gap-2 rounded-sm bg-[#16A34A] hover:bg-[#15803D] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-sm transition-colors disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-sm transition-colors disabled:opacity-60"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>
@@ -352,7 +352,7 @@ export function EnquiryCartDrawer({
               <button
                 type="button"
                 onClick={handleCopyMessage}
-                className="flex w-full items-center justify-center gap-2 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#494331] hover:border-[#494331] transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#494331] hover:border-[#494331] transition-colors"
               >
                 {copied ? (
                   <>

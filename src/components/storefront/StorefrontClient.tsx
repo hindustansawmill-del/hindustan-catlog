@@ -188,16 +188,16 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#DCE0D9] text-[#222222]">
       {/* 1. Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#C1BCAC] bg-[#EAECE7]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#C1BCAC] bg-[#DCE0D9]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Left: Logo + HINDUSTAN */}
           <a href="#" className="flex items-center gap-3 min-w-0">
             <LogoMark
               src={settings.logo_url}
-              className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-sm object-contain"
+              className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain"
             />
             <div className="min-w-0">
-              <div className="font-serif text-lg sm:text-xl font-bold tracking-[0.08em] text-[#171717] leading-none">
+              <div className="font-serif text-lg sm:text-xl font-bold tracking-[0.08em] text-[#222222] leading-none">
                 HINDUSTAN
               </div>
               <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#878472]">
@@ -210,26 +210,26 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
           <nav className="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#494331]">
             <a
               href="#limited-arrivals"
-              className="hover:text-[#171717] transition-colors flex items-center gap-1.5"
+              className="hover:text-[#222222] transition-colors flex items-center gap-1.5"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E09F5A]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#494331]" />
               Limited Arrivals
             </a>
             <a
               href="#trending-woods"
-              className="hover:text-[#171717] transition-colors"
+              className="hover:text-[#222222] transition-colors"
             >
               Trending
             </a>
             <a
               href="#all-woods"
-              className="hover:text-[#171717] transition-colors"
+              className="hover:text-[#222222] transition-colors"
             >
               All Woods
             </a>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1 text-[#878472] hover:text-[#171717] transition-colors"
+              className="inline-flex items-center gap-1 text-[#878472] hover:text-[#222222] transition-colors"
             >
               <Lock className="h-3 w-3" />
               Admin
@@ -239,7 +239,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
           {/* Right: Live Search + Enquiry Cart */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="relative hidden sm:block">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#878472]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#878472]" />
               <input
                 type="search"
                 value={searchQuery}
@@ -251,13 +251,13 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   }
                 }}
                 placeholder="Search timber, ply..."
-                className="w-40 lg:w-52 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/70 py-1.5 pl-8 pr-3 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                className="w-40 lg:w-52 rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] py-2 pl-9 pr-3 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
               />
             </div>
 
             <Link
               href="/admin"
-              className="md:hidden rounded-sm border border-[#C1BCAC] bg-[#DCE0D9] p-2 text-[#494331]"
+              className="md:hidden rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] p-2 text-[#494331]"
               aria-label="Admin CMS"
             >
               <Lock className="h-4 w-4" />
@@ -266,11 +266,11 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-2 rounded-sm bg-[#171717] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#EAECE7] hover:bg-[#494331] transition-colors"
+              className="relative inline-flex items-center gap-2 rounded-xl bg-[#494331] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#DCE0D9] hover:bg-[#222222] transition-colors shadow-xs"
             >
-              <ShoppingBag className="h-4 w-4 text-[#E09F5A]" />
+              <ShoppingBag className="h-4 w-4 text-[#C1BCAC]" />
               <span className="hidden sm:inline">Enquiry Cart</span>
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-sm bg-[#E09F5A] px-1.5 font-mono text-[11px] font-bold text-[#171717] tabular-nums">
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#DCE0D9] px-1.5 font-mono text-[11px] font-bold text-[#222222] tabular-nums">
                 {cart.length}
               </span>
             </button>
@@ -279,20 +279,20 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
       </header>
 
       <main className="flex-1">
-        {/* 3. Limited Arrivals Section (Directly at top — Obsidian Contrast Band) */}
+        {/* 2. Limited Arrivals Section (Directly at top — Charcoal Contrast Band) */}
         {limitedSection?.is_visible !== false && limitedProducts.length > 0 && (
           <section
             id="limited-arrivals"
-            className="border-b border-[#2E2D28] bg-[#171717] py-12 sm:py-16 text-[#EAECE7]"
+            className="border-b border-[#494331]/40 bg-[#222222] py-12 sm:py-16 text-[#DCE0D9]"
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E09F5A]">
-                    <span className="h-2 w-2 rounded-full bg-[#E09F5A] animate-pulse" />
+                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C1BCAC]">
+                    <span className="h-2 w-2 rounded-full bg-[#C1BCAC] animate-pulse" />
                     <span>Fresh Yard Drops</span>
                   </div>
-                  <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#EAECE7]">
+                  <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#DCE0D9]">
                     {limitedSection?.title || "Limited Arrivals"}
                   </h2>
                   {limitedSection?.subtitle && (
@@ -301,7 +301,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                     </p>
                   )}
                 </div>
-                <span className="font-mono text-xs text-[#878472] tabular-nums">
+                <span className="rounded-full border border-[#494331] bg-[#2B2923] px-3 py-1 font-mono text-xs text-[#C1BCAC] tabular-nums">
                   {limitedProducts.length} Active Lot
                   {limitedProducts.length === 1 ? "" : "s"}
                 </span>
@@ -321,7 +321,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
           </section>
         )}
 
-        {/* 5. Trending Woods Section */}
+        {/* 3. Trending Woods Section */}
         {trendingSection?.is_visible !== false &&
           trendingProducts.length > 0 && (
             <section
@@ -331,11 +331,11 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
               <div className="mx-auto max-w-7xl px-4 sm:px-6">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B87333]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#494331]">
                       <TrendingUp className="h-3.5 w-3.5" />
                       <span>Most Requested</span>
                     </div>
-                    <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#171717]">
+                    <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#222222]">
                       {trendingSection?.title || "Trending Woods"}
                     </h2>
                     {trendingSection?.subtitle && (
@@ -364,7 +364,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
             </section>
           )}
 
-        {/* 6. All Woods — Complete Interactive Catalog */}
+        {/* 4. All Woods — Complete Interactive Catalog */}
         {allWoodsSection?.is_visible !== false && (
           <section id="all-woods" className="py-12 sm:py-16 bg-[#DCE0D9]">
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -373,7 +373,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#878472]">
                     Complete Mill Inventory
                   </div>
-                  <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#171717]">
+                  <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#222222]">
                     {allWoodsSection?.title || "All Woods & Mill Catalog"}
                   </h2>
                   {allWoodsSection?.subtitle && (
@@ -385,13 +385,13 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
 
                 {/* Catalog Search */}
                 <div className="relative w-full md:w-80">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#878472]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#878472]" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search species, dimensions, K-Board..."
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-[#EAECE7] py-2.5 pl-9 pr-3 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-[#E7EAE4] py-2.5 pl-10 pr-3 text-xs text-[#222222] placeholder:text-[#878472] focus:border-[#494331] focus:outline-none"
                   />
                 </div>
               </div>
@@ -401,10 +401,10 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
-                  className={`shrink-0 rounded-sm border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                     selectedCategory === "all"
-                      ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                      : "border-[#C1BCAC] bg-[#EAECE7] text-[#494331] hover:border-[#494331]"
+                      ? "border-[#494331] bg-[#494331] text-[#DCE0D9]"
+                      : "border-[#C1BCAC] bg-[#E7EAE4] text-[#494331] hover:border-[#494331]"
                   }`}
                 >
                   All Woods
@@ -414,10 +414,10 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`shrink-0 rounded-sm border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                       selectedCategory === cat.id
-                        ? "border-[#171717] bg-[#171717] text-[#EAECE7]"
-                        : "border-[#C1BCAC] bg-[#EAECE7] text-[#494331] hover:border-[#494331]"
+                        ? "border-[#494331] bg-[#494331] text-[#DCE0D9]"
+                        : "border-[#C1BCAC] bg-[#E7EAE4] text-[#494331] hover:border-[#494331]"
                     }`}
                   >
                     {cat.name}
@@ -426,7 +426,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
               </div>
 
               {/* Secondary Filters: Species, Application, Origin */}
-              <div className="mt-3 grid grid-cols-1 gap-2.5 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] p-3 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-1 gap-3 rounded-2xl border border-[#C1BCAC] bg-[#E7EAE4] p-3.5 sm:grid-cols-4 shadow-xs">
                 <div>
                   <label className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#878472] mb-1">
                     Species
@@ -434,7 +434,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <select
                     value={selectedSpecies}
                     onChange={(e) => setSelectedSpecies(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 px-2.5 py-1.5 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/70 px-3 py-2 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
                   >
                     <option value="all">All Species</option>
                     {species.map((sp) => (
@@ -452,7 +452,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <select
                     value={selectedApplication}
                     onChange={(e) => setSelectedApplication(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 px-2.5 py-1.5 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/70 px-3 py-2 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
                   >
                     {APPLICATION_OPTIONS.map((app) => (
                       <option key={app} value={app}>
@@ -469,7 +469,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <select
                     value={selectedOrigin}
                     onChange={(e) => setSelectedOrigin(e.target.value)}
-                    className="w-full rounded-sm border border-[#C1BCAC] bg-[#DCE0D9]/60 px-2.5 py-1.5 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C1BCAC] bg-[#DCE0D9]/70 px-3 py-2 text-xs text-[#222222] focus:border-[#494331] focus:outline-none"
                   >
                     <option value="All">All Origins</option>
                     <option value="Imported">Imported</option>
@@ -478,14 +478,14 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                 </div>
 
                 <div className="flex items-end justify-between gap-2">
-                  <span className="font-mono text-xs text-[#494331] tabular-nums pb-1.5">
+                  <span className="font-mono text-xs text-[#494331] tabular-nums pb-2">
                     {filteredProducts.length} result
                     {filteredProducts.length === 1 ? "" : "s"}
                   </span>
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-[#C1BCAC] bg-[#DCE0D9] px-3 py-1.5 text-xs font-medium text-[#222222] hover:border-[#494331]"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#C1BCAC] bg-[#DCE0D9] px-3.5 py-2 text-xs font-medium text-[#222222] hover:border-[#494331]"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Reset
@@ -495,7 +495,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
 
               {/* Product Grid or Empty State */}
               {filteredProducts.length === 0 ? (
-                <div className="mt-8 rounded-sm border border-[#C1BCAC] bg-[#EAECE7] px-6 py-14 text-center">
+                <div className="mt-8 rounded-2xl border border-[#C1BCAC] bg-[#E7EAE4] px-6 py-14 text-center">
                   <p className="font-serif text-2xl font-semibold text-[#222222]">
                     No matching timber or plywood lots found
                   </p>
@@ -506,7 +506,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#171717] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#EAECE7]"
+                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#494331] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#DCE0D9]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Reset All Filters
@@ -528,20 +528,20 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
         )}
       </main>
 
-      {/* 7. Footer (#171717 Dark Theme) */}
-      <footer className="border-t border-[#2E2D28] bg-[#171717] text-[#EAECE7] pb-24 sm:pb-10">
+      {/* 5. Footer (#222222 Charcoal Theme) */}
+      <footer className="border-t border-[#494331]/40 bg-[#222222] text-[#DCE0D9] pb-24 sm:pb-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-12">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <LogoMark
                 src={settings.logo_url}
-                className="h-11 w-11 rounded-sm object-contain"
+                className="h-11 w-11 object-contain"
               />
               <div>
-                <div className="font-serif text-xl font-bold tracking-wide text-[#EAECE7]">
+                <div className="font-serif text-xl font-bold tracking-wide text-[#DCE0D9]">
                   {settings.brand_name}
                 </div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-[#E09F5A]">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-[#C1BCAC]">
                   {settings.heritage_tagline}
                 </div>
               </div>
@@ -552,16 +552,16 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
             <div className="flex flex-wrap gap-2.5 pt-1">
               <a
                 href={`tel:${settings.whatsapp_display.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-1.5 rounded-sm border border-[#2E2D28] bg-[#1A1A1A] px-3 py-1.5 text-xs text-[#EAECE7] hover:border-[#E09F5A]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#494331] bg-[#2B2923] px-3.5 py-2 text-xs text-[#DCE0D9] hover:border-[#C1BCAC]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#E09F5A]" />
+                <Phone className="h-3.5 w-3.5 text-[#C1BCAC]" />
                 <span>{settings.whatsapp_display}</span>
               </a>
               <a
                 href={`https://wa.me/${settings.whatsapp_number.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[#16A34A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#15803D]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#15803D]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>WhatsApp Yard</span>
@@ -571,9 +571,9 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   href={settings.google_maps_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#2E2D28] px-3 py-1.5 text-xs text-[#C1BCAC] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#494331] px-3.5 py-2 text-xs text-[#C1BCAC] hover:text-white"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-[#E09F5A]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#C1BCAC]" />
                   <span>Directions</span>
                 </a>
               )}
@@ -590,7 +590,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                   <a
                     href="#all-woods"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className="hover:text-[#E09F5A] transition-colors"
+                    className="hover:text-[#DCE0D9] transition-colors"
                   >
                     {cat.name}
                   </a>
@@ -606,7 +606,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
             <p className="text-xs text-[#C1BCAC]">{settings.email}</p>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 text-xs text-[#878472] hover:text-[#E09F5A]"
+              className="inline-flex items-center gap-1.5 text-xs text-[#878472] hover:text-[#DCE0D9]"
             >
               <Lock className="h-3 w-3" />
               <span>Admin CMS Portal</span>
@@ -614,7 +614,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
           </div>
         </div>
 
-        <div className="border-t border-[#2E2D28] px-4 py-4 text-center text-[11px] text-[#878472]">
+        <div className="border-t border-[#494331]/40 px-4 py-4 text-center text-[11px] text-[#878472]">
           {settings.footer_copyright}
         </div>
       </footer>
@@ -625,10 +625,10 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="flex w-full items-center justify-between rounded-sm border border-[#E09F5A]/50 bg-[#171717] px-4 py-3 text-[#EAECE7] shadow-2xl"
+            className="flex w-full items-center justify-between rounded-2xl border border-[#494331] bg-[#222222] px-4 py-3 text-[#DCE0D9] shadow-2xl"
           >
             <div className="flex items-center gap-2.5">
-              <ShoppingBag className="h-4 w-4 text-[#E09F5A]" />
+              <ShoppingBag className="h-4 w-4 text-[#C1BCAC]" />
               <div className="text-left">
                 <div className="text-xs font-bold">
                   {cartTotals.totalProducts} Item
@@ -642,7 +642,7 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
                 </div>
               </div>
             </div>
-            <span className="rounded-sm bg-[#16A34A] px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded-xl bg-[#16A34A] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
               Ask WhatsApp
             </span>
           </button>
@@ -651,8 +651,8 @@ export function StorefrontClient({ bundle }: { bundle: CatalogBundle }) {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-20 sm:bottom-5 right-4 z-50 flex items-center gap-2 rounded-sm border border-[#E09F5A] bg-[#171717] px-4 py-2.5 text-xs font-medium text-[#EAECE7] shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-[#E09F5A]" />
+        <div className="fixed bottom-20 sm:bottom-5 right-4 z-50 flex items-center gap-2 rounded-xl border border-[#494331] bg-[#222222] px-4 py-2.5 text-xs font-medium text-[#DCE0D9] shadow-xl">
+          <CheckCircle2 className="h-4 w-4 text-[#C1BCAC]" />
           <span>{toastMsg}</span>
         </div>
       )}
